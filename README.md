@@ -11,7 +11,7 @@ A small, locally runnable Python agent built for the Nexuron AI Technical Assign
 
 ```bash
 git clone <your-repository-url>
-cd nexuron-enterprise-agent
+cd nexuron-enterprise-intelligence-agent
 python -m venv .venv
 # Windows: .venv\\Scripts\\activate
 # macOS/Linux: source .venv/bin/activate
