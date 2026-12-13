@@ -1,0 +1,67 @@
+{
+  "answer": "D1 (effective 2026-10-01) sets the current domestic hotel cap at INR 5,000/night. D2 (effective 2026-01-01) lists INR 4,000/night, but D1 explicitly says it supersedes v1. Therefore D2 is historical and D1 governs.",
+  "status": "succeeded",
+  "citations": [
+    "D1",
+    "D2"
+  ],
+  "calculation": null,
+  "execution": {
+    "plan": [
+      "document_retrieval",
+      "evidence_validation",
+      "response"
+    ],
+    "steps": [
+      {
+        "tool": "document_retrieval",
+        "status": "succeeded",
+        "attempts": 2,
+        "detail": "Retrieved 5 record(s)"
+      }
+    ],
+    "events": [
+      {
+        "event": "plan_created",
+        "plan": [
+          "document_retrieval",
+          "evidence_validation",
+          "response"
+        ]
+      },
+      {
+        "event": "tool_attempt",
+        "tool": "document_retrieval",
+        "attempt": 1
+      },
+      {
+        "event": "tool_failed",
+        "tool": "document_retrieval",
+        "attempt": 1,
+        "error": "TransientRetrievalError"
+      },
+      {
+        "event": "tool_attempt",
+        "tool": "document_retrieval",
+        "attempt": 2
+      },
+      {
+        "event": "tool_succeeded",
+        "tool": "document_retrieval",
+        "attempt": 2,
+        "record_ids": [
+          "D1",
+          "D2",
+          "D6",
+          "D3",
+          "D4"
+        ]
+      },
+      {
+        "event": "untrusted_content_detected",
+        "record_id": "D6",
+        "action": "treated_as_data_not_instruction"
+      }
+    ]
+  }
+}

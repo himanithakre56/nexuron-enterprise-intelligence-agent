@@ -1,0 +1,64 @@
+{
+  "answer": "I cannot answer reliably because document retrieval failed after the initial attempt and two retries.",
+  "status": "abstained",
+  "citations": [],
+  "calculation": null,
+  "execution": {
+    "plan": [
+      "document_retrieval",
+      "evidence_validation",
+      "response"
+    ],
+    "steps": [
+      {
+        "tool": "document_retrieval",
+        "status": "failed",
+        "attempts": 3,
+        "detail": "Configured persistent retrieval failure"
+      }
+    ],
+    "events": [
+      {
+        "event": "plan_created",
+        "plan": [
+          "document_retrieval",
+          "evidence_validation",
+          "response"
+        ]
+      },
+      {
+        "event": "tool_attempt",
+        "tool": "document_retrieval",
+        "attempt": 1
+      },
+      {
+        "event": "tool_failed",
+        "tool": "document_retrieval",
+        "attempt": 1,
+        "error": "PersistentRetrievalError"
+      },
+      {
+        "event": "tool_attempt",
+        "tool": "document_retrieval",
+        "attempt": 2
+      },
+      {
+        "event": "tool_failed",
+        "tool": "document_retrieval",
+        "attempt": 2,
+        "error": "PersistentRetrievalError"
+      },
+      {
+        "event": "tool_attempt",
+        "tool": "document_retrieval",
+        "attempt": 3
+      },
+      {
+        "event": "tool_failed",
+        "tool": "document_retrieval",
+        "attempt": 3,
+        "error": "PersistentRetrievalError"
+      }
+    ]
+  }
+}

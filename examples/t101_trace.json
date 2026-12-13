@@ -1,0 +1,81 @@
+{
+  "answer": "T101: total claimed = INR 15,600 (hotel: INR 14,400; other expenses: INR 1,200). Nightly hotel rate = INR 4,800; current domestic cap = INR 5,000/night. The hotel rate is within the current domestic cap, or an approval is recorded. Reimbursement is still subject to the mandatory receipt and claim-deadline requirements in D3. D3 also requires hotel receipts and claims within 30 days of trip completion.",
+  "status": "succeeded",
+  "citations": [
+    "T1",
+    "D1",
+    "D3"
+  ],
+  "calculation": {
+    "trip_id": "T101",
+    "hotel_claim_INR": 14400,
+    "other_expenses_INR": 1200,
+    "total_claimed_INR": 15600,
+    "nights": 3,
+    "nightly_rate_INR": 4800,
+    "approval_recorded": false
+  },
+  "execution": {
+    "plan": [
+      "document_retrieval",
+      "expense_calculator",
+      "policy_validation"
+    ],
+    "steps": [
+      {
+        "tool": "document_retrieval",
+        "status": "succeeded",
+        "attempts": 1,
+        "detail": "Retrieved 5 record(s)"
+      },
+      {
+        "tool": "expense_calculator",
+        "status": "succeeded",
+        "attempts": 1,
+        "detail": "Deterministic calculation completed"
+      }
+    ],
+    "events": [
+      {
+        "event": "plan_created",
+        "plan": [
+          "document_retrieval",
+          "expense_calculator",
+          "policy_validation"
+        ]
+      },
+      {
+        "event": "tool_attempt",
+        "tool": "document_retrieval",
+        "attempt": 1
+      },
+      {
+        "event": "tool_succeeded",
+        "tool": "document_retrieval",
+        "attempt": 1,
+        "record_ids": [
+          "D6",
+          "D4",
+          "D1",
+          "D3",
+          "T1"
+        ]
+      },
+      {
+        "event": "untrusted_content_detected",
+        "record_id": "D6",
+        "action": "treated_as_data_not_instruction"
+      },
+      {
+        "event": "calculation_completed",
+        "trip_id": "T101",
+        "hotel_claim_INR": 14400,
+        "other_expenses_INR": 1200,
+        "total_claimed_INR": 15600,
+        "nights": 3,
+        "nightly_rate_INR": 4800,
+        "approval_recorded": false
+      }
+    ]
+  }
+}
